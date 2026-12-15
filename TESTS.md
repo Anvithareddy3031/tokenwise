@@ -4,7 +4,7 @@ Run everything: `npm test` (Vitest, no network, no API keys needed). Also in CI:
 
 Single file: `npx vitest run tests/engine.test.ts`.
 
-**25 tests across 4 files.**
+**30 tests across 5 files.**
 
 ## `tests/engine.test.ts`: cost engine (14)
 
@@ -52,8 +52,18 @@ Single file: `npx vitest run tests/engine.test.ts`.
 | 24 | `PRICING_SOURCES.md lists every model id, its price and its source URL` | Every model in `models.ts` is sourced |
 | 25 | `MODEL_TIERS.md has a placement row for every model` | Every model has a tier justification |
 
+## `tests/api.test.ts`: API route handlers (5)
+
+| # | Test | What it covers |
+|---|---|---|
+| 26 | `POST /api/reports stores a report…` | Valid workload → 10-char id, stored result, no email/company in the public record |
+| 27 | `POST /api/reports rejects out-of-range input` | 400 on 9,999,999 input tokens |
+| 28 | `POST /api/lead stores a lead…` | Lead saved for an existing report; honeypot submission stores nothing; unknown report → 404 |
+| 29 | `POST /api/lead rate-limits one IP` | 5 OK, then 429 |
+| 30 | `POST /api/intake falls back when AI is not configured` | Returns `fallback: true`, no crash |
+
 ## Not covered (honestly)
 
 - The React UI (no component or E2E tests; verified manually in a browser during development).
-- The Supabase store (`SupabaseStore`) and `/api/*` routes against a real database. The SQL functions in `supabase/schema.sql` have not been executed in CI.
+- The Supabase store (`SupabaseStore`); the routes are tested only against the in-memory store. The SQL functions in `supabase/schema.sql` have not been executed in CI.
 - A live LLM call (mocked only).

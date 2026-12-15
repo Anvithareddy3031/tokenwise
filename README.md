@@ -6,7 +6,7 @@ Tokenwise is a free web app that turns a description of your LLM workload into a
 - **Demo video:** *not recorded yet*
 - **Screenshots:** *not added yet — run the app and capture the landing page, a report, and the share card* (`/r/<id>/opengraph-image`)
 
-> **Honest status.** The app builds, lints, type-checks and passes 25 tests (CI green); it is deployed on Vercel. Lighthouse mobile on the live site before the last fix: Performance 77, Accessibility 100, Best Practices 96, SEO 100. After deferring below-the-fold rendering, local production runs scored Performance 88–95 . **Live URL after the fix, 3 runs on a noisy laptop: Performance 84, 79, 67** (TBT is the cause; Accessibility 100, Best Practices 100), so the ≥85 target is **not yet reliably met**; next step is cutting client JS/hydration cost. Until Supabase keys are set on Vercel, the Supabase schema has not been run against a real project, share links can 404 across instances, no real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
+> **Honest status.** The app builds, lints, type-checks and passes 30 tests (CI green); it is deployed on Vercel. Lighthouse mobile on the live site before the last fix: Performance 77, Accessibility 100, Best Practices 96, SEO 100. After deferring below-the-fold rendering, local production runs scored Performance 88–95 . **Live URL after the fix, 3 runs on a noisy laptop: Performance 84, 79, 67** (TBT is the cause; Accessibility 100, Best Practices 100), so the ≥85 target is **not yet reliably met**; next step is cutting client JS/hydration cost. Until Supabase keys are set on Vercel, the Supabase schema has not been run against a real project, share links can 404 across instances, no real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ npm run dev                     # http://localhost:3000
 With no env vars the app works fully **except**: AI intake falls back to the manual form, nothing is emailed, and reports live in memory (lost on restart; fine for development).
 
 ```powershell
-npm test            # 25 tests
+npm test            # 30 tests
 npm run lint
 npm run typecheck
 npm run build
