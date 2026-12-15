@@ -25,7 +25,7 @@ export default function Home() {
         </ul>
       </section>
       <div className="mt-10"><Calculator /></div>
-      <section aria-labelledby="faq" className="mt-20">
+      <section aria-labelledby="faq" className="defer-render mt-20">
         <h2 id="faq" className="text-2xl font-bold tracking-tight">Questions</h2>
         <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-card">
           {FAQ.map((f) => (

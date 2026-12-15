@@ -2,11 +2,11 @@
 
 Tokenwise is a free web app that turns a description of your LLM workload into a source-backed cost report: what you spend today, which cheaper models would meet your quality bar, which pricing levers (caching, batch, routing) you're missing, and your monthly and annual savings. It's for engineers and founders whose LLM bill has become a line item someone asks about, and it's a lead-generation tool for Meterline (committed-capacity pricing on LLM APIs).
 
-- **Live demo:** *not deployed yet — see "Deploy" below* (`NEXT_PUBLIC_SITE_URL` will be set to it)
+- **Live demo:** https://tokenwise-zeta.vercel.app
 - **Demo video:** *not recorded yet*
 - **Screenshots:** *not added yet — run the app and capture the landing page, a report, and the share card* (`/r/<id>/opengraph-image`)
 
-> **Honest status.** The app builds, lints, type-checks and passes 25 tests locally; the landing page, report page and share image were verified in a browser. It has **not** been deployed, the Supabase schema has not been run against a real project, no real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
+> **Honest status.** The app builds, lints, type-checks and passes 25 tests (CI green); it is deployed on Vercel. Lighthouse mobile on the live site before the last fix: Performance 77, Accessibility 100, Best Practices 96, SEO 100. After deferring below-the-fold rendering, local production runs scored Performance 88–95 (re-measure on the live URL). Until Supabase keys are set on Vercel, the Supabase schema has not been run against a real project, share links can 404 across instances, no real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
 
 ## Quick start
 
@@ -46,7 +46,7 @@ No secret is in the repo or the client bundle (`.env*` is git-ignored; only `NEX
 2. Import the repo into Vercel (framework: Next.js, default build).
 3. Add the environment variables above. Verify a domain in Resend and set `EMAIL_FROM`.
 4. Set `NEXT_PUBLIC_SITE_URL` to the deployed URL and redeploy.
-5. Run Lighthouse (mobile) on the deployed URL; the brief's targets are Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90. **Not measured yet.**
+5. Run Lighthouse (mobile) on the deployed URL; the brief's targets are Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90 (see status above).
 
 ## Decisions
 

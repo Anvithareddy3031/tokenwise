@@ -180,7 +180,7 @@ export default function Calculator() {
         </div>
       </section>
 
-      <form onSubmit={calculate} aria-labelledby="form-h" className="space-y-5">
+      <form onSubmit={calculate} aria-labelledby="form-h" className="defer-render space-y-5">
         <h2 id="form-h" ref={reviewRef} tabIndex={-1} className="text-xl font-bold tracking-tight">
           Your workload
         </h2>

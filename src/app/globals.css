@@ -21,3 +21,6 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid #1b6ef3; outline-offset: 2px; border-radius: 4px; }
 .num { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Below-the-fold sections skip layout/paint until near the viewport (helps mobile TBT/Style cost). */
+.defer-render { content-visibility: auto; contain-intrinsic-size: auto 600px; }
