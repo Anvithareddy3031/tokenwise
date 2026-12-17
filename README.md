@@ -3,7 +3,7 @@
 Tokenwise is a free web app that turns a description of your LLM workload into a source-backed cost report: what you spend today, which cheaper models would meet your quality bar, which pricing levers (caching, batch, routing) you're missing, and your monthly and annual savings. It's for engineers and founders whose LLM bill has become a line item someone asks about, and it's a lead-generation tool for Meterline (committed-capacity pricing on LLM APIs).
 
 - **Live demo:** https://tokenwise-zeta.vercel.app
-- **Demo video:** *not recorded yet*
+- **Demo video:** [docs/demo.mp4](docs/demo.mp4) (84 seconds, captions, no sound)
 - **Screenshots:** below
 
 > **Honest status.** The app builds, lints, type-checks and passes 30 tests; it is deployed on Vercel. Lighthouse mobile Performance on the live site, five runs on 2026-12-17 after the form was deferred: **96 median (84, 93, 96, 99, 99)**; the median before was 82. Accessibility 100 and Best Practices 100 on the same day. Supabase is connected, and on the live site saving a report, opening its share link and image, and storing a lead were tested on 2026-12-17. No real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
