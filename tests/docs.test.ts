@@ -10,7 +10,8 @@ describe("docs stay in sync with the catalogue", () => {
     for (const m of MODELS) {
       expect(doc, m.id).toContain("`" + m.id + "`");
       expect(doc, m.id).toContain(m.priceUrl);
-      expect(doc, m.id).toContain(`$${m.inputPerM} | $${m.outputPerM}`);
+      expect(doc, m.id).toContain(`(\`${m.id}\`): input $${m.inputPerM} / output $${m.outputPerM} per 1M tokens`);
+      expect(doc, m.id).toContain(`${m.name}: write $${m.cacheWritePerM} / read $${m.cacheReadPerM} per 1M tokens`);
     }
   });
 

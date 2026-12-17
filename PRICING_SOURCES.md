@@ -1,31 +1,84 @@
 # PRICING_SOURCES.md
 
 Every price in the cost engine (`src/lib/models.ts`), the official page it came from, and the date it was checked.
-All figures are USD per 1 million tokens, standard (non-batch, non-priority) list price. Checked **2026-12-15**.
+All figures are USD per 1 million tokens, standard list price. A cache write price equal to the input price means there is no write premium.
 
-> Generated from `src/lib/models.ts` by `npm run docs:pricing`. A test fails if a model exists in code but is missing here.
+> Generated from `src/lib/models.ts` by `npm run docs:pricing`. A test fails if a model or price in code is missing here.
 
-| Provider | Model id | Model | Input | Output | Cache read | Cache write | Cache TTL assumed | Batch discount | Source | Checked |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Anthropic | `claude-fable-5-2` | Claude Fable 5.2 | $8 | $40 | $0.2 | $10 | 5 min | 50% | https://platform.claude.com/docs/en/about-claude/pricing | 2026-12-15 |
-| Anthropic | `claude-opus-5-5` | Claude Opus 5.5 | $4 | $20 | $0.2 | $5 | 5 min | 50% | https://platform.claude.com/docs/en/about-claude/pricing | 2026-12-15 |
-| Anthropic | `claude-sonnet-5-5` | Claude Sonnet 5.5 | $2 | $10 | $0.1 | $2.5 | 5 min | 50% | https://platform.claude.com/docs/en/about-claude/pricing | 2026-12-15 |
-| Anthropic | `claude-haiku-5-5` | Claude Haiku 5.5 | $0.1 | $0.5 | $0.01 | $0.125 | 5 min | 50% | https://platform.claude.com/docs/en/about-claude/pricing | 2026-12-15 |
-| OpenAI | `gpt-6.3-astra` | GPT-6.3 Astra | $8 | $40 | $0.4 | $10 | 30 min | 50% | https://developers.openai.com/api/docs/pricing | 2026-12-15 |
-| OpenAI | `gpt-6.2-sol` | GPT-6.2 Sol | $2 | $10 | $0.1 | $2.5 | 30 min | 50% | https://developers.openai.com/api/docs/pricing | 2026-12-15 |
-| OpenAI | `gpt-6.1-terra` | GPT-6.1 Terra | $1 | $5 | $0.05 | $1.25 | 30 min | 50% | https://developers.openai.com/api/docs/pricing | 2026-12-15 |
-| OpenAI | `gpt-6-luna` | GPT-6 Luna | $0.1 | $0.5 | $0.01 | $0.125 | 30 min | 50% | https://developers.openai.com/api/docs/pricing | 2026-12-15 |
-| Google (Gemini) | `gemini-4-carbon` | Gemini 4 Carbon | $4 | $20 | $0.2 | = input (no premium) | 5 min | 50% | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-15 |
-| Google (Gemini) | `gemini-4-hydrogen` | Gemini 4 Hydrogen | $1.5 | $7.5 | $0.075 | = input (no premium) | 5 min | 50% | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-15 |
-| Google (Gemini) | `gemini-3.1-flash-lite` | Gemini 3.1 Flash-Lite | $0.25 | $1.5 | $0.025 | = input (no premium) | 5 min | 50% | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-15 |
-| Mistral | `mistral-large-4` | Mistral Large 4 | $0.7 | $2.1 | $0.07 | = input (no premium) | 5 min | 50% | https://docs.mistral.ai/models/mistral-large-4-0 | 2026-12-15 |
-| Mistral | `mistral-small-4` | Mistral Small 4 | $0.15 | $0.6 | $0.015 | = input (no premium) | 5 min | 50% | https://docs.mistral.ai/models/mistral-small-4-0-26-03 | 2026-12-15 |
-| Mistral | `ministral-3-3b` | Ministral 3 (3B) | $0.1 | $0.1 | $0.01 | = input (no premium) | 5 min | 50% | https://docs.mistral.ai/models/ministral-3-3b-25-12 | 2026-12-15 |
-| DeepSeek | `deepseek-v4-pro` | DeepSeek V4 Pro | $1.32 | $3.96 | $0.044 | = input (no premium) | 5 min | none found | https://api-docs.deepseek.com/quick_start/pricing | 2026-12-15 |
-| DeepSeek | `deepseek-flash` | DeepSeek V4.1 Flash | $0.3 | $1.2 | $0.006 | = input (no premium) | 5 min | none found | https://api-docs.deepseek.com/quick_start/pricing | 2026-12-15 |
-| Open-weight on Together AI | `kimi-k3.1-pro` | Kimi K3.1 Pro (open weights) | $2 | $10 | $0.2 | = input (no premium) | 5 min | none found | https://www.together.ai/pricing | 2026-12-15 |
-| Open-weight on Together AI | `glm-5.3` | GLM-5.3 (open weights) | $1.26 | $3.96 | $0.234 | = input (no premium) | 5 min | none found | https://www.together.ai/pricing | 2026-12-15 |
-| Open-weight on Together AI | `glm-5.3-flash` | GLM-5.3-Flash (open weights) | $0.15 | $0.5 | $0.03 | = input (no premium) | 5 min | none found | https://www.together.ai/pricing | 2026-12-15 |
+## Anthropic
+
+- Claude Fable 5.2 (`claude-fable-5-2`): input $8 / output $40 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Prompt caching, Claude Fable 5.2: write $10 / read $0.2 per 1M tokens, TTL assumed 5 min — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Batch, Claude Fable 5.2: 50% off input and output — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Claude Opus 5.5 (`claude-opus-5-5`): input $4 / output $20 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Prompt caching, Claude Opus 5.5: write $5 / read $0.2 per 1M tokens, TTL assumed 5 min — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Batch, Claude Opus 5.5: 50% off input and output — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Claude Sonnet 5.5 (`claude-sonnet-5-5`): input $2 / output $10 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Prompt caching, Claude Sonnet 5.5: write $2.5 / read $0.1 per 1M tokens, TTL assumed 5 min — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Batch, Claude Sonnet 5.5: 50% off input and output — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Claude Haiku 5.5 (`claude-haiku-5-5`): input $0.1 / output $0.5 per 1M tokens — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Prompt caching, Claude Haiku 5.5: write $0.125 / read $0.01 per 1M tokens, TTL assumed 5 min — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+- Batch, Claude Haiku 5.5: 50% off input and output — https://platform.claude.com/docs/en/about-claude/pricing — checked 2026-12-15
+
+## OpenAI
+
+- GPT-6.3 Astra (`gpt-6.3-astra`): input $8 / output $40 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Prompt caching, GPT-6.3 Astra: write $10 / read $0.4 per 1M tokens, TTL assumed 30 min — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Batch, GPT-6.3 Astra: 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- GPT-6.2 Sol (`gpt-6.2-sol`): input $2 / output $10 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Prompt caching, GPT-6.2 Sol: write $2.5 / read $0.1 per 1M tokens, TTL assumed 30 min — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Batch, GPT-6.2 Sol: 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- GPT-6.1 Terra (`gpt-6.1-terra`): input $1 / output $5 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Prompt caching, GPT-6.1 Terra: write $1.25 / read $0.05 per 1M tokens, TTL assumed 30 min — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Batch, GPT-6.1 Terra: 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- GPT-6 Luna (`gpt-6-luna`): input $0.1 / output $0.5 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Prompt caching, GPT-6 Luna: write $0.125 / read $0.01 per 1M tokens, TTL assumed 30 min — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+- Batch, GPT-6 Luna: 50% off input and output — https://developers.openai.com/api/docs/pricing — checked 2026-12-15
+
+## Google (Gemini)
+
+- Gemini 4 Carbon (`gemini-4-carbon`): input $4 / output $20 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Prompt caching, Gemini 4 Carbon: write $4 / read $0.2 per 1M tokens, TTL assumed 5 min — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Batch, Gemini 4 Carbon: 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Gemini 4 Hydrogen (`gemini-4-hydrogen`): input $1.5 / output $7.5 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Prompt caching, Gemini 4 Hydrogen: write $1.5 / read $0.075 per 1M tokens, TTL assumed 5 min — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Batch, Gemini 4 Hydrogen: 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Gemini 3.1 Flash-Lite (`gemini-3.1-flash-lite`): input $0.25 / output $1.5 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Prompt caching, Gemini 3.1 Flash-Lite: write $0.25 / read $0.025 per 1M tokens, TTL assumed 5 min — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+- Batch, Gemini 3.1 Flash-Lite: 50% off input and output — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-15
+
+## Mistral
+
+- Mistral Large 4 (`mistral-large-4`): input $0.7 / output $2.1 per 1M tokens — https://docs.mistral.ai/models/mistral-large-4-0 — checked 2026-12-15
+- Prompt caching, Mistral Large 4: write $0.7 / read $0.07 per 1M tokens (read price assumed, see notes), TTL assumed 5 min — https://docs.mistral.ai/models/mistral-large-4-0 — checked 2026-12-15
+- Batch, Mistral Large 4: 50% off input and output — https://docs.mistral.ai/models/mistral-large-4-0 — checked 2026-12-15
+- Mistral Small 4 (`mistral-small-4`): input $0.15 / output $0.6 per 1M tokens — https://docs.mistral.ai/models/mistral-small-4-0-26-03 — checked 2026-12-15
+- Prompt caching, Mistral Small 4: write $0.15 / read $0.015 per 1M tokens (read price assumed, see notes), TTL assumed 5 min — https://docs.mistral.ai/models/mistral-small-4-0-26-03 — checked 2026-12-15
+- Batch, Mistral Small 4: 50% off input and output — https://docs.mistral.ai/models/mistral-small-4-0-26-03 — checked 2026-12-15
+- Ministral 3 (3B) (`ministral-3-3b`): input $0.1 / output $0.1 per 1M tokens — https://docs.mistral.ai/models/ministral-3-3b-25-12 — checked 2026-12-15
+- Prompt caching, Ministral 3 (3B): write $0.1 / read $0.01 per 1M tokens (read price assumed, see notes), TTL assumed 5 min — https://docs.mistral.ai/models/ministral-3-3b-25-12 — checked 2026-12-15
+- Batch, Ministral 3 (3B): 50% off input and output — https://docs.mistral.ai/models/ministral-3-3b-25-12 — checked 2026-12-15
+
+## DeepSeek
+
+- DeepSeek V4 Pro (`deepseek-v4-pro`): input $1.32 / output $3.96 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-15
+- Prompt caching, DeepSeek V4 Pro: write $1.32 / read $0.044 per 1M tokens, TTL assumed 5 min — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-15
+- Batch, DeepSeek V4 Pro: no batch price found — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-15
+- DeepSeek V4.1 Flash (`deepseek-flash`): input $0.3 / output $1.2 per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-15
+- Prompt caching, DeepSeek V4.1 Flash: write $0.3 / read $0.006 per 1M tokens, TTL assumed 5 min — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-15
+- Batch, DeepSeek V4.1 Flash: no batch price found — https://api-docs.deepseek.com/quick_start/pricing — checked 2026-12-15
+
+## Open-weight on Together AI
+
+- Kimi K3.1 Pro (open weights) (`kimi-k3.1-pro`): input $2 / output $10 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-15
+- Prompt caching, Kimi K3.1 Pro (open weights): write $2 / read $0.2 per 1M tokens, TTL assumed 5 min — https://www.together.ai/pricing — checked 2026-12-15
+- Batch, Kimi K3.1 Pro (open weights): no batch price found — https://www.together.ai/pricing — checked 2026-12-15
+- GLM-5.3 (open weights) (`glm-5.3`): input $1.26 / output $3.96 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-15
+- Prompt caching, GLM-5.3 (open weights): write $1.26 / read $0.234 per 1M tokens, TTL assumed 5 min — https://www.together.ai/pricing — checked 2026-12-15
+- Batch, GLM-5.3 (open weights): no batch price found — https://www.together.ai/pricing — checked 2026-12-15
+- GLM-5.3-Flash (open weights) (`glm-5.3-flash`): input $0.15 / output $0.5 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-15
+- Prompt caching, GLM-5.3-Flash (open weights): write $0.15 / read $0.03 per 1M tokens, TTL assumed 5 min — https://www.together.ai/pricing — checked 2026-12-15
+- Batch, GLM-5.3-Flash (open weights): no batch price found — https://www.together.ai/pricing — checked 2026-12-15
 
 ## Notes and judgment calls on prices
 
