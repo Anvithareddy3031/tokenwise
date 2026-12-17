@@ -4,9 +4,19 @@ Tokenwise is a free web app that turns a description of your LLM workload into a
 
 - **Live demo:** https://tokenwise-zeta.vercel.app
 - **Demo video:** *not recorded yet*
-- **Screenshots:** *not added yet — run the app and capture the landing page, a report, and the share card* (`/r/<id>/opengraph-image`)
+- **Screenshots:** below
 
-> **Honest status.** The app builds, lints, type-checks and passes 30 tests (CI green); it is deployed on Vercel. Lighthouse mobile on the live site before the last fix: Performance 77, Accessibility 100, Best Practices 96, SEO 100. After deferring below-the-fold rendering, local production runs scored Performance 88–95 . **Live URL after the fix, 3 runs on a noisy laptop: Performance 84, 79, 67** (TBT is the cause; Accessibility 100, Best Practices 100), so the ≥85 target is **not yet reliably met**; next step is cutting client JS/hydration cost. Supabase is connected, and on the live site saving a report, opening its share link and image, and storing a lead were tested on 2026-12-17. No real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
+> **Honest status.** The app builds, lints, type-checks and passes 30 tests; it is deployed on Vercel. Lighthouse mobile Performance on the live site, five runs on 2026-12-17 after the form was deferred: **96 median (84, 93, 96, 99, 99)**; the median before was 82. Accessibility 100 and Best Practices 100 on the same day. Supabase is connected, and on the live site saving a report, opening its share link and image, and storing a lead were tested on 2026-12-17. No real email has been sent, and the AI intake has only been run against mocked provider responses (and with the key unset, which exercises the fallback). See `BUILD_LOG.md` and `TESTS.md` for the detail.
+
+## Screenshots
+
+| Landing page and workload form | Report |
+| --- | --- |
+| ![Landing page](docs/screenshots/landing.png) | ![Savings report](docs/screenshots/report.png) |
+
+| Report on a phone-width screen | Share card (social preview) |
+| --- | --- |
+| ![Report on a narrow screen](docs/screenshots/report-mobile.png) | ![Share card](docs/screenshots/share-card.png) |
 
 ## Quick start
 
