@@ -33,6 +33,28 @@ function Est({ line, field }: { line: FormLine; field: IntakeField }) {
 const input =
   "w-full rounded-lg border border-line bg-white px-3 py-2 text-[15px] text-ink shadow-sm focus:border-brand";
 
+/**
+ * The workload form is below the fold on phones. Rendering it only once it is about to be seen (or on
+ * first keyboard/pointer use) keeps it out of the initial hydration and layout work.
+ */
+function useDeferredMount() {
+  const [show, setShow] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (show) return;
+    const mount = () => setShow(true);
+    const events = ["keydown", "pointerdown", "wheel", "touchstart", "scroll"] as const;
+    events.forEach((e) => window.addEventListener(e, mount, { once: true, passive: true }));
+    const io = new IntersectionObserver((entries) => entries.some((x) => x.isIntersecting) && mount());
+    if (ref.current) io.observe(ref.current);
+    return () => {
+      io.disconnect();
+      events.forEach((e) => window.removeEventListener(e, mount));
+    };
+  }, [show]);
+  return { show, ref, mount: () => setShow(true) };
+}
+
 export default function Calculator() {
   const router = useRouter();
   const [lines, setLines] = useState<FormLine[]>([newLine({ id: "line-0" })]);
@@ -41,6 +63,7 @@ export default function Calculator() {
   const [notice, setNotice] = useState<Notice>(null);
   const [error, setError] = useState<string | null>(null);
   const loaded = useRef(false);
+  const { show: showForm, mount: mountForm, ref: formSlot } = useDeferredMount();
   const reviewRef = useRef<HTMLHeadingElement>(null);
 
   // Restore on mount; persist on change (state survives reloads).
@@ -90,6 +113,7 @@ export default function Calculator() {
       const data = await res.json();
       if (data.ok && Array.isArray(data.lines)) {
         setLines(data.lines);
+        mountForm();
         setNotice({
           tone: "info",
           text: "We filled in the form from your description. Fields marked “estimated” are guesses: check them before you calculate.",
@@ -180,6 +204,8 @@ export default function Calculator() {
         </div>
       </section>
 
+      {!showForm && <div ref={formSlot} className="min-h-[60rem]" aria-busy="true" />}
+      {showForm && (
       <form onSubmit={calculate} aria-labelledby="form-h" className="defer-render space-y-5">
         <h2 id="form-h" ref={reviewRef} tabIndex={-1} className="text-xl font-bold tracking-tight">
           Your workload
@@ -275,6 +301,7 @@ export default function Calculator() {
         </div>
         <div aria-live="assertive">{error && <p role="alert" className="rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{error}</p>}</div>
       </form>
+      )}
     </div>
   );
 }
